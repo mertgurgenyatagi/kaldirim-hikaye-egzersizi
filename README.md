@@ -1,0 +1,1 @@
+# kaldirim-hikaye-egzersizi
