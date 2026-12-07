@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kaldırım hikaye egzersizi</title>
+<meta name="description" content="mert, aylin ve çetin'in on yedişer kelimeyle sırayla yazdığı bitmeyen hikaye.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Hallmark · shape: app screen · genre: playful · theme: custom · idea: "a street poster pasted on the wall: the story at shouting size, and the words still owed set huge in the corner" · vibe: "fly poster, yellow wall, loud and counting"
+ * paper: oklch(88% 0.165 98) · accent: oklch(20% 0.03 260) · display: Archivo · body: Archivo
+ * nav: the three names stacked top left as the poster's lineup, account top right · footer: none, the corner numeral carries the count, the send and the share · signature: the corner numeral, a real count that falls to zero · states: writing, sent, visitor
+ * axes: light/display-condensed/chromatic-yellow · posture: drenched · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S4 R4 V5 · weakest: R, a numeral this big competes with the story; it is the only shape on the right and it falls as the writer types, so it earns its size */
+:root {
+  --color-paper: oklch(88% 0.165 98);
+  --color-paper-2: oklch(83% 0.16 95);
+  --color-ink: oklch(20% 0.03 260);
+  --color-muted: oklch(34% 0.04 260);
+  --color-rule: oklch(20% 0.03 260);
+  --color-focus: oklch(20% 0.03 260);
+  --color-sw-1: oklch(40% 0.19 262);
+  --color-sw-2: oklch(38% 0.17 318);
+  --color-sw-3: oklch(47% 0.2 28);
+  --color-sw-4: oklch(38% 0.11 150);
+  --color-sw-5: oklch(20% 0.03 260);
+  --color-sw-6: oklch(42% 0.12 50);
+  --color-mert: var(--color-sw-1);
+  --color-aylin: var(--color-sw-2);
+  --color-cetin: var(--color-sw-3);
+  --font-body: "Archivo", system-ui, sans-serif;
+}
+body { font-size: 1rem; font-weight: 500; }
+.duvar { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--space-2xl); max-width: 1440px; margin-inline: auto; padding: var(--space-xl) var(--space-xl) 0; min-height: 100dvh; }
+.kadro { grid-column: 1; display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); margin-bottom: var(--space-2xl); font: 800 2rem/1.05 var(--font-body); font-stretch: 75%; letter-spacing: -0.01em; }
+.kadro .m { color: var(--color-mert); } .kadro .a { color: var(--color-aylin); } .kadro .c { color: var(--color-cetin); }
+.hesap { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; position: relative; display: flex; align-items: center; gap: var(--space-xs); font-weight: 700; }
+.ad { color: var(--color-mert); }
+.yazi { appearance: none; min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; color: var(--color-ink); font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.yazi:hover { background: var(--color-ink); color: var(--color-paper); text-decoration: none; }
+.yazi:active { transform: translateY(1px); }
+.renk { appearance: none; inline-size: 44px; block-size: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.renk::before { content: ""; inline-size: 26px; block-size: 26px; background: var(--color-mert); outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.renk:hover::before { transform: rotate(-6deg); }
+.renk:active::before { transform: scale(0.9); }
+.renkler { position: absolute; top: 100%; right: 0; z-index: var(--z-dropdown); display: grid; grid-template-columns: repeat(3, auto); gap: var(--space-xs); padding: var(--space-sm); background: var(--color-paper); border: 3px solid var(--color-ink); }
+.renkler button { appearance: none; display: grid; justify-items: start; gap: var(--space-2xs); min-height: 64px; min-inline-size: 5.5rem; padding: var(--space-xs); border: 0; background: none; color: var(--color-ink); font-weight: 700; cursor: pointer; white-space: nowrap; }
+.renkler button::before { content: ""; inline-size: 100%; block-size: 22px; background: var(--sw); }
+.renkler button:hover { background: var(--color-paper-2); }
+.renkler button:active { transform: translateY(1px); }
+.renkler button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; }
+.renkler button:disabled { opacity: 0.45; cursor: not-allowed; }
+.sw-1 { --sw: var(--color-sw-1); } .sw-2 { --sw: var(--color-sw-2); } .sw-3 { --sw: var(--color-sw-3); } .sw-4 { --sw: var(--color-sw-4); } .sw-5 { --sw: var(--color-sw-5); } .sw-6 { --sw: var(--color-sw-6); }
+.hikaye { grid-column: 1; padding-bottom: var(--space-3xl); font: 700 clamp(1.75rem, 2.6vw, 2.5rem)/1.3 var(--font-body); font-stretch: 87%; letter-spacing: -0.01em; }
+.hikaye [data-w="mert"] { color: var(--color-mert); }
+.hikaye [data-w="aylin"] { color: var(--color-aylin); }
+.hikaye [data-w="cetin"] { color: var(--color-cetin); }
+[data-draft] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; text-decoration-color: color-mix(in oklab, var(--color-mert) 45%, var(--color-paper)); }
+[data-draft]:not(:focus)::after { content: ""; display: inline-block; inline-size: 0.12em; block-size: 1em; margin-inline-start: 2px; vertical-align: -0.12em; background: var(--color-ink); animation: yanson 1s step-end 5; }
+@keyframes yanson { 50% { opacity: 0; } }
+.kose { grid-column: 2; grid-row: 2 / span 2; align-self: end; position: sticky; bottom: 0; padding-bottom: var(--space-xl); text-align: right; }
+.kose > div { display: grid; justify-items: end; }
+.dev { display: block; font: 900 clamp(10rem, 30vh, 22rem)/0.78 var(--font-body); font-stretch: 62%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.kose p { margin-top: var(--space-md); font: 800 1.5rem/1.15 var(--font-body); font-stretch: 75%; }
+.kose .alet { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-md); margin-top: var(--space-lg); }
+.gonder, .paylas { appearance: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--space-xl); border: 3px solid var(--color-ink); background: var(--color-ink); color: var(--color-paper); font: 800 1.25rem/1 var(--font-body); font-stretch: 87%; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.gonder:hover { background: var(--color-mert); border-color: var(--color-mert); }
+.paylas:hover { background: var(--color-aylin); border-color: var(--color-aylin); }
+.gonder:active, .paylas:active { transform: translateY(2px); }
+.gonder:disabled { background: transparent; color: var(--color-ink); opacity: 0.4; cursor: not-allowed; transform: none; }
+@media (max-width: 60rem) {
+  .duvar { grid-template-columns: minmax(0, 1fr); padding: var(--space-md) var(--space-md) 0; }
+  .kadro { font-size: 1.5rem; margin-bottom: var(--space-xl); max-width: 60%; }
+  .hesap { grid-column: 1; grid-row: 1; }
+  .hikaye { font-size: 1.625rem; padding-bottom: var(--space-xl); }
+  .kose { grid-column: 1; grid-row: auto; text-align: left; padding: var(--space-md) 0; background: var(--color-paper); border-top: 3px solid var(--color-ink); }
+  .kose > div { grid-template-columns: auto minmax(0, 1fr); justify-items: start; column-gap: var(--space-md); align-items: end; }
+  .dev { font-size: 6.5rem; grid-row: span 2; }
+  .kose p { margin: 0; font-size: 1.125rem; }
+  .kose .alet { justify-content: flex-start; margin: 0; }
+}
+</style>
+<script src="kit.js" defer></script>
+</head>
+<body data-state="writing">
+<div class="duvar">
+  <ul class="kadro" aria-label="yazanlar ve renkleri">
+    <li class="m">mert</li>
+    <li class="a">aylin</li>
+    <li class="c">çetin</li>
+  </ul>
+  <nav class="hesap" aria-label="hesap">
+    <span class="ad" data-when="writing sent">mert</span>
+    <button class="renk" type="button" data-picker data-when="writing sent" aria-expanded="false" aria-controls="renkler" aria-label="rengini seç"></button>
+    <div class="renkler" id="renkler" role="group" aria-label="renkler" hidden>
+      <button type="button" class="sw-1" data-colour="--color-sw-1" aria-pressed="true">mavi</button>
+      <button type="button" class="sw-2" data-colour="--color-sw-2" disabled>mor, aylin</button>
+      <button type="button" class="sw-3" data-colour="--color-sw-3" disabled>kırmızı, çetin</button>
+      <button type="button" class="sw-4" data-colour="--color-sw-4" aria-pressed="false">yeşil</button>
+      <button type="button" class="sw-5" data-colour="--color-sw-5" aria-pressed="false">kara</button>
+      <button type="button" class="sw-6" data-colour="--color-sw-6" aria-pressed="false">kahve</button>
+    </div>
+    <button class="yazi" type="button" data-signout data-when="writing sent">çıkış</button>
+    <button class="yazi" type="button" data-signin data-when="visitor" hidden>giriş</button>
+  </nav>
+
+  <main class="hikaye">
+    <p><span data-n="1" data-w="mert">I<br><br>
+Kaldırımın üçüncü taşı yerinden oynamıştı ve her sabah, tam altıyı on geçe, biri onu geri itiyordu.</span>
+<span data-n="2" data-w="aylin">Nermin bunu ilk kez fark ettiğinde ekmek almaya iniyordu; elinde bozuk paralar, cebinde yazılmamış bir mektup vardı.</span>
+<span data-n="3" data-w="cetin">Mektubun kime yazılmayacağını henüz bilmiyordu. Taşın altına bakmak aklına geldi, ama karşı kaldırımda onu izleyen bir kedi</span>
+<span data-n="4" data-w="mert">vardı: gri, tek gözlü, taşın sessiz bekçisi gibi oturuyordu.<br><br>
+II<br><br>
+O gece yağmur bir an bile dinmedi.</span>
+<span data-n="5" data-w="aylin">Nermin pencereden taşa bakarken kedinin hiç ıslanmadığını gördü. Yağmur, sanki bir anlaşma varmış gibi, onun etrafından dolanıyordu.</span>
+<span data-n="6" data-w="cetin">Sabaha karşı nihayet mektubu yazmaya oturdu. İlk cümleyi yazdı, sildi, yeniden yazdı: “Taşı her sabah ben itiyorum.”</span>
+<span data-n="7" data-w="mert">Ama bu doğru değildi. O sabah tam altıyı on geçe pencerede durmuş, taşın kendiliğinden yerine kaydığını görmüştü.</span>
+<span data-n="8" data-w="aylin">Kedi başını kaldırdı. Nermin ilk kez onun tek gözünün aslında küçük bir anahtar deliği olduğunu fark etti</span><span data-n="9" data-w="cetin">; cebindeki bozuk paralardan biri, tam o deliğe uyacak kadar inceydi. Kaldırıma yalınayak indi, kedinin önüne eğildi ve</span>
+<span data-w="mert" data-draft data-when="writing" contenteditable="true" role="textbox" aria-label="sıradaki on yedi kelimen">son parayı, sanki bir mektup atar gibi, yavaşça deliğe</span></p>
+  </main>
+
+  <aside class="kose" aria-label="sayaç">
+    <div data-when="writing">
+      <span class="dev" data-left>8</span>
+      <p>kelime kaldı</p>
+      <div class="alet"><button class="gonder" type="button" data-submit disabled>gönder</button></div>
+    </div>
+    <div data-when="sent" hidden>
+      <span class="dev"><span data-total="153">153</span></span>
+      <p>kelime. sıra aylin’de.</p>
+      <div class="alet"><a class="paylas" data-share href="https://wa.me/?text=Aylin%2C%20s%C4%B1ra%20sende.%20Ben%20yazd%C4%B1m.%20https%3A%2F%2Fmertgurgenyatagi.github.io%2Fkaldirim-hikaye-egzersizi%2F" target="_blank" rel="noopener">aylin’e haber ver</a></div>
+    </div>
+    <div data-when="visitor" hidden>
+      <span class="dev"><span data-total="153">153</span></span>
+      <p>kelime</p>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

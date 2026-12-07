@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kaldırım hikaye egzersizi</title>
+<meta name="description" content="mert, aylin ve çetin'in on yedişer kelimeyle sırayla yazdığı bitmeyen hikaye.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Hallmark · shape: app screen · genre: playful · theme: custom · idea: "a relay on a running track: three lanes, one per writer, and the story passes from lane to lane like a baton, each turn starting where the last one is halfway done" · vibe: "tartan track, three lanes, the baton"
+ * paper: oklch(47% 0.12 33) · accent: oklch(95% 0.03 240) · display: IBM Plex Sans Condensed · body: IBM Plex Sans Condensed
+ * nav: the account above the start line, right · footer: the count in mert's lane after his leg, the hand-off link in aylin's lane once he sends · signature: the story zigzagging down three lanes, the overlap where the baton changes hands · states: writing, sent, visitor
+ * axes: mid/grotesk-condensed/warm · posture: drenched · contrast: pass · surface: tartan · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E5 S5 R4 V5 · weakest: R, the eye has to cross lanes to follow the story; every leg starts at the height where the last one is halfway, so the next words are always just beside and below */
+:root {
+  --color-paper: oklch(47% 0.12 33);
+  --color-paper-2: oklch(42% 0.11 33);
+  --color-line: oklch(97% 0.005 90);
+  --color-ink: oklch(97% 0.005 90);
+  --color-muted: oklch(90% 0.02 40);
+  --color-rule: oklch(97% 0.005 90);
+  --color-focus: oklch(92% 0.08 95);
+  --color-sw-1: oklch(95% 0.03 240);
+  --color-sw-2: oklch(92% 0.08 95);
+  --color-sw-3: oklch(90% 0.07 170);
+  --color-sw-4: oklch(97% 0.005 90);
+  --color-sw-5: oklch(90% 0.06 330);
+  --color-sw-6: oklch(90% 0.07 60);
+  --color-mert: var(--color-sw-1);
+  --color-aylin: var(--color-sw-2);
+  --color-cetin: var(--color-sw-3);
+  --font-body: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+}
+body { font-size: 1.1875rem; }
+.saha { max-width: 1280px; margin-inline: auto; padding: var(--space-md) var(--space-xl) var(--space-2xl); }
+.ust { display: flex; justify-content: flex-end; margin-bottom: var(--space-lg); font-size: 1rem; }
+.hesap { position: relative; display: flex; align-items: center; gap: var(--space-xs); }
+.ad { font-weight: 600; color: var(--color-mert); }
+.yazi { appearance: none; min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; color: var(--color-muted); cursor: pointer; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.yazi:hover { color: var(--color-ink); text-decoration: underline; }
+.yazi:active { color: var(--color-focus); }
+.renk { appearance: none; inline-size: 44px; block-size: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.renk::before { content: ""; inline-size: 28px; block-size: 8px; border-radius: 4px; background: var(--color-mert); transform: rotate(-30deg); transition: transform var(--dur-short) var(--ease-out); }
+.renk:hover::before { transform: rotate(-15deg); }
+.renk:active::before { transform: rotate(-30deg) translateX(3px); }
+.renkler { position: absolute; top: 100%; right: 0; z-index: var(--z-dropdown); display: grid; min-inline-size: 12rem; padding: var(--space-xs) 0; background: var(--color-paper-2); border: 2px solid var(--color-line); }
+.renkler button { appearance: none; min-height: 40px; padding: 0 var(--space-md); border: 0; background: none; color: var(--sw); font-size: 1rem; font-weight: 600; text-align: left; cursor: pointer; white-space: nowrap; }
+.renkler button:hover { background: var(--color-paper); }
+.renkler button:active { transform: translateX(2px); }
+.renkler button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 0.25em; }
+.renkler button:disabled { opacity: 0.5; cursor: not-allowed; }
+.sw-1 { --sw: var(--color-sw-1); } .sw-2 { --sw: var(--color-sw-2); } .sw-3 { --sw: var(--color-sw-3); } .sw-4 { --sw: var(--color-sw-4); } .sw-5 { --sw: var(--color-sw-5); } .sw-6 { --sw: var(--color-sw-6); }
+[data-w="mert"], .taslak, .kulvarlar .m { --kulvar: 1; --c: var(--color-mert); }
+[data-w="aylin"], .kulvarlar .a, .devir { --kulvar: 2; --c: var(--color-aylin); }
+[data-w="cetin"], .kulvarlar .c { --kulvar: 3; --c: var(--color-cetin); }
+.kulvarlar { position: sticky; top: 0; z-index: var(--z-sticky); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--color-paper); border-bottom: 4px solid var(--color-line); }
+.kulvarlar li { padding: var(--space-sm) var(--space-lg); border-left: 2px solid var(--color-line); color: var(--c); font-size: 1.25rem; font-weight: 600; }
+.kulvarlar li:last-child { border-right: 2px solid var(--color-line); }
+.pist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: var(--space-xl); background: linear-gradient(var(--color-line), var(--color-line)) 0 0 / 2px 100% no-repeat, linear-gradient(var(--color-line), var(--color-line)) 33.4% 0 / 2px 100% no-repeat, linear-gradient(var(--color-line), var(--color-line)) 66.6% 0 / 2px 100% no-repeat, linear-gradient(var(--color-line), var(--color-line)) 100% 0 / 2px 100% no-repeat; line-height: 1.5; }
+.bacak { grid-column: var(--kulvar); grid-row: var(--sira) / span 2; padding: var(--space-md) var(--space-lg); color: var(--c); }
+[data-n="1"] { --sira: 1; } [data-n="2"] { --sira: 2; } [data-n="3"] { --sira: 3; } [data-n="4"] { --sira: 4; } [data-n="5"] { --sira: 5; } [data-n="6"] { --sira: 6; } [data-n="7"] { --sira: 7; } [data-n="8"] { --sira: 8; } [data-n="9"] { --sira: 9; }
+.taslak { --sira: 10; }
+.taslak:has([data-draft][hidden]) { display: none; }
+[data-draft]:not(:focus)::after { content: ""; display: inline-block; inline-size: 2px; block-size: 1.05em; margin-inline-start: 2px; vertical-align: -0.17em; background: var(--color-mert); animation: yanson 1.1s step-end 5; }
+@keyframes yanson { 50% { opacity: 0; } }
+.alet { grid-column: 1; grid-row: 12; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); padding: var(--space-xs) var(--space-lg); color: var(--color-muted); }
+.devir { grid-column: 2; grid-row: 11 / span 2; display: grid; justify-items: start; align-content: start; gap: var(--space-sm); padding: var(--space-md) var(--space-lg); color: var(--c); }
+.sayac { font-variant-numeric: tabular-nums; }
+.sayac b { font-weight: 600; color: var(--color-ink); }
+.gonder, .paylas { appearance: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: 999px; background: var(--color-line); color: var(--color-paper); font: 600 1.0625rem/1 var(--font-body); cursor: pointer; white-space: nowrap; text-decoration: none; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.gonder:hover { background: var(--color-mert); }
+.paylas:hover { background: var(--color-aylin); }
+.gonder:active, .paylas:active { transform: translateX(4px); }
+.gonder:focus-visible, .paylas:focus-visible { outline-color: var(--color-line); outline-offset: 3px; }
+.gonder:disabled { opacity: 0.35; cursor: not-allowed; transform: none; background: var(--color-line); }
+.alt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-lg); padding-top: var(--space-md); border-top: 4px solid var(--color-line); font-size: 1rem; color: var(--color-muted); }
+.toplam { font-variant-numeric: tabular-nums; }
+@media (max-width: 40rem) {
+  body { font-size: 1.0625rem; }
+  .saha { padding: var(--space-xs) var(--space-sm) var(--space-xl); }
+  .ust { margin-bottom: var(--space-xs); }
+  .kulvarlar li { padding: var(--space-xs) var(--space-sm); font-size: 1.0625rem; }
+  .pist { display: block; padding-top: var(--space-xs); background: none; }
+  .bacak, .devir { margin: 0 0 var(--space-xs) calc((var(--kulvar) - 1) * 12%); inline-size: 76%; padding: var(--space-xs) var(--space-sm); }
+  .alet { padding: var(--space-sm) var(--space-sm); }
+}
+</style>
+<script src="kit.js" defer></script>
+</head>
+<body data-state="writing">
+<div class="saha">
+  <header class="ust">
+    <nav class="hesap" aria-label="hesap">
+      <span class="ad" data-when="writing sent">mert</span>
+      <button class="renk" type="button" data-picker data-when="writing sent" aria-expanded="false" aria-controls="renkler" aria-label="bayrağının rengini seç"></button>
+      <div class="renkler" id="renkler" role="group" aria-label="renkler" hidden>
+        <button type="button" class="sw-1" data-colour="--color-sw-1" aria-pressed="true">buz mavisi</button>
+        <button type="button" class="sw-2" data-colour="--color-sw-2" disabled>limon, aylin’in</button>
+        <button type="button" class="sw-3" data-colour="--color-sw-3" disabled>nane, çetin’in</button>
+        <button type="button" class="sw-4" data-colour="--color-sw-4" aria-pressed="false">beyaz</button>
+        <button type="button" class="sw-5" data-colour="--color-sw-5" aria-pressed="false">pembe</button>
+        <button type="button" class="sw-6" data-colour="--color-sw-6" aria-pressed="false">kayısı</button>
+      </div>
+      <button class="yazi" type="button" data-signout data-when="writing sent">çıkış</button>
+      <button class="yazi" type="button" data-signin data-when="visitor" hidden>giriş</button>
+    </nav>
+  </header>
+
+  <ul class="kulvarlar" aria-label="kulvarlar">
+    <li class="m">mert</li>
+    <li class="a">aylin</li>
+    <li class="c">çetin</li>
+  </ul>
+
+  <main class="pist">
+<p class="bacak" data-n="1" data-w="mert">I<br><br>
+Kaldırımın üçüncü taşı yerinden oynamıştı ve her sabah, tam altıyı on geçe, biri onu geri itiyordu.</p>
+<p class="bacak" data-n="2" data-w="aylin">Nermin bunu ilk kez fark ettiğinde ekmek almaya iniyordu; elinde bozuk paralar, cebinde yazılmamış bir mektup vardı.</p>
+<p class="bacak" data-n="3" data-w="cetin">Mektubun kime yazılmayacağını henüz bilmiyordu. Taşın altına bakmak aklına geldi, ama karşı kaldırımda onu izleyen bir kedi</p>
+<p class="bacak" data-n="4" data-w="mert">vardı: gri, tek gözlü, taşın sessiz bekçisi gibi oturuyordu.<br><br>
+II<br><br>
+O gece yağmur bir an bile dinmedi.</p>
+<p class="bacak" data-n="5" data-w="aylin">Nermin pencereden taşa bakarken kedinin hiç ıslanmadığını gördü. Yağmur, sanki bir anlaşma varmış gibi, onun etrafından dolanıyordu.</p>
+<p class="bacak" data-n="6" data-w="cetin">Sabaha karşı nihayet mektubu yazmaya oturdu. İlk cümleyi yazdı, sildi, yeniden yazdı: “Taşı her sabah ben itiyorum.”</p>
+<p class="bacak" data-n="7" data-w="mert">Ama bu doğru değildi. O sabah tam altıyı on geçe pencerede durmuş, taşın kendiliğinden yerine kaydığını görmüştü.</p>
+<p class="bacak" data-n="8" data-w="aylin">Kedi başını kaldırdı. Nermin ilk kez onun tek gözünün aslında küçük bir anahtar deliği olduğunu fark etti</p>
+<p class="bacak" data-n="9" data-w="cetin">; cebindeki bozuk paralardan biri, tam o deliğe uyacak kadar inceydi. Kaldırıma yalınayak indi, kedinin önüne eğildi ve</p>
+<p class="bacak taslak"><span data-w="mert" data-draft data-when="writing" contenteditable="true" role="textbox" aria-label="sıradaki on yedi kelimen">son parayı, sanki bir mektup atar gibi, yavaşça deliğe</span></p>
+
+    <div class="alet" data-when="writing">
+      <p class="sayac"><b data-count>9</b> / 17</p>
+      <button class="gonder" type="button" data-submit disabled>gönder</button>
+    </div>
+    <div class="devir" data-when="sent" hidden>
+      <p>sıra aylin’de.</p>
+      <a class="paylas" data-share href="https://wa.me/?text=Aylin%2C%20s%C4%B1ra%20sende.%20Ben%20yazd%C4%B1m.%20https%3A%2F%2Fmertgurgenyatagi.github.io%2Fkaldirim-hikaye-egzersizi%2F" target="_blank" rel="noopener">aylin’e haber ver</a>
+    </div>
+  </main>
+
+  <footer class="alt">
+    <p>bayrak mert’ten aylin’e, aylin’den çetin’e geçer.</p>
+    <p class="toplam"><span data-total="153">153</span> kelime</p>
+  </footer>
+</div>
+</body>
+</html>

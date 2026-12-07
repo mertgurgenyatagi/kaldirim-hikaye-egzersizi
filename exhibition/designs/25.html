@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kaldırım hikaye egzersizi</title>
+<meta name="description" content="mert, aylin ve çetin'in on yedişer kelimeyle sırayla yazdığı bitmeyen hikaye.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom · idea: "the story printed as a till receipt on a dark counter: every turn a line item with its writer and its seventeen, the draft still printing at the bottom, and the total where a receipt keeps its total" · vibe: "thermal paper, line items, dark counter"
+ * paper: oklch(27% 0.012 60) · accent: oklch(45% 0.16 262) · display: Spline Sans Mono · body: Spline Sans Mono
+ * nav: the account on the counter, top right, small · footer: the receipt's own foot, the total line, then the send line · signature: the torn strip of thermal paper, each turn itemised in its writer's colour · states: writing, sent, visitor
+ * axes: dark/mono/neutral · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4 · weakest: R, itemising breaks the story into pieces; the items stay in order with no gaps beyond one rule, so the story still reads top to bottom as one strip */
+:root {
+  --color-paper: oklch(27% 0.012 60);
+  --color-paper-2: oklch(33% 0.012 60);
+  --color-ink: oklch(90% 0.008 80);
+  --color-muted: oklch(74% 0.01 80);
+  --color-rule: oklch(42% 0.012 60);
+  --color-fis: oklch(98% 0.003 90);
+  --color-fis-ink: oklch(22% 0.005 90);
+  --color-fis-muted: oklch(45% 0.005 90);
+  --color-fis-rule: oklch(76% 0.004 90);
+  --color-focus: oklch(85% 0.14 90);
+  --color-sw-1: oklch(45% 0.16 262);
+  --color-sw-2: oklch(50% 0.19 25);
+  --color-sw-3: oklch(46% 0.12 155);
+  --color-sw-4: oklch(46% 0.13 300);
+  --color-sw-5: oklch(48% 0.1 210);
+  --color-sw-6: oklch(25% 0.005 90);
+  --color-mert: var(--color-sw-1);
+  --color-aylin: var(--color-sw-2);
+  --color-cetin: var(--color-sw-3);
+  --font-body: "Spline Sans Mono", ui-monospace, monospace;
+  --dis: 14px;
+}
+body { font-size: 1rem; }
+.tezgah { max-width: 1280px; margin-inline: auto; padding: var(--space-md) var(--space-xl) var(--space-3xl); }
+.ust { display: flex; justify-content: flex-end; margin-bottom: var(--space-xl); font-size: 0.9375rem; }
+.hesap { position: relative; display: flex; align-items: center; gap: var(--space-xs); }
+.ad { font-weight: 600; }
+.yazi { appearance: none; min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; color: var(--color-muted); cursor: pointer; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.yazi:hover { color: var(--color-ink); }
+.yazi:active { color: var(--color-focus); }
+.renk { appearance: none; inline-size: 44px; block-size: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.renk::before { content: ""; inline-size: 14px; block-size: 20px; background: var(--color-fis); box-shadow: inset 0 -6px 0 var(--color-mert); transition: transform var(--dur-short) var(--ease-out); }
+.renk:hover::before { transform: translateY(-2px); }
+.renk:active::before { transform: translateY(1px); }
+.renkler { position: absolute; top: 100%; right: 0; z-index: var(--z-dropdown); display: grid; min-inline-size: 13rem; padding: var(--space-xs) 0; background: var(--color-fis); }
+.renkler button { appearance: none; min-height: 40px; padding: 0 var(--space-md); border: 0; background: none; color: var(--sw); font-size: 0.9375rem; font-weight: 600; text-align: left; cursor: pointer; white-space: nowrap; }
+.renkler button:hover { background: var(--color-fis-rule); }
+.renkler button:active { background: var(--color-fis-muted); color: var(--color-fis); }
+.renkler button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 0.25em; }
+.renkler button:disabled { opacity: 0.5; cursor: not-allowed; }
+.sw-1 { --sw: var(--color-sw-1); } .sw-2 { --sw: var(--color-sw-2); } .sw-3 { --sw: var(--color-sw-3); } .sw-4 { --sw: var(--color-sw-4); } .sw-5 { --sw: var(--color-sw-5); } .sw-6 { --sw: var(--color-sw-6); }
+.fis { inline-size: 100%; max-width: 48ch; margin-inline: auto; padding: var(--space-2xl) var(--space-lg); background: var(--color-fis); color: var(--color-fis-ink); line-height: 1.6; mask: conic-gradient(from 135deg at top, transparent, var(--color-ink) 1deg 89deg, transparent 90deg) top / var(--dis) 51% repeat-x, conic-gradient(from -45deg at bottom, transparent, var(--color-ink) 1deg 89deg, transparent 90deg) bottom / var(--dis) 51% repeat-x; }
+.fis :focus-visible { outline-color: var(--color-mert); }
+.fis-bas { padding-bottom: var(--space-md); border-bottom: 1px dashed var(--color-fis-rule); text-align: center; font-weight: 600; }
+.kalem { padding: var(--space-sm) 0; border-bottom: 1px dashed var(--color-fis-rule); }
+.kalem[data-w="mert"], .taslak { --c: var(--color-mert); }
+.kalem[data-w="aylin"] { --c: var(--color-aylin); }
+.kalem[data-w="cetin"] { --c: var(--color-cetin); }
+.baslik { display: flex; gap: var(--space-xs); color: var(--c); font-weight: 600; }
+.baslik::after { content: ""; order: 1; flex: 1; margin-bottom: 0.4em; border-bottom: 2px dotted var(--color-fis-rule); }
+.adet { order: 2; font-variant-numeric: tabular-nums; }
+.taslak:has([data-draft][hidden]) { display: none; }
+[data-draft]:not(:focus)::after { content: ""; display: inline-block; inline-size: 0.6em; block-size: 1.1em; margin-inline-start: 1px; vertical-align: -0.2em; background: var(--color-fis-ink); animation: yanson 1s step-end 5; }
+@keyframes yanson { 50% { opacity: 0; } }
+.fis-alt { padding-top: var(--space-sm); }
+.satir { display: flex; justify-content: space-between; gap: var(--space-md); font-weight: 600; font-variant-numeric: tabular-nums; }
+.alet { display: grid; gap: var(--space-sm); margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px dashed var(--color-fis-rule); }
+.alet p { color: var(--color-fis-muted); text-align: center; }
+.gonder, .paylas { appearance: none; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-md); border: 2px solid var(--color-fis-ink); background: var(--color-fis-ink); color: var(--color-fis); font: 600 1rem/1 var(--font-body); cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.gonder:hover, .paylas:hover { background: var(--color-mert); border-color: var(--color-mert); }
+.gonder:active, .paylas:active { background: var(--color-fis); color: var(--color-fis-ink); }
+.gonder:disabled { opacity: 0.25; cursor: not-allowed; background: var(--color-fis-ink); color: var(--color-fis); border-color: var(--color-fis-ink); }
+.paylas:hover { background: var(--color-aylin); border-color: var(--color-aylin); }
+@media (max-width: 40rem) {
+  .tezgah { padding: var(--space-xs) var(--space-sm) var(--space-xl); }
+  .ust { margin-bottom: var(--space-md); }
+  .fis { padding: var(--space-xl) var(--space-md); }
+}
+</style>
+<script src="kit.js" defer></script>
+</head>
+<body data-state="writing">
+<div class="tezgah">
+  <header class="ust">
+    <nav class="hesap" aria-label="hesap">
+      <span class="ad" data-when="writing sent">mert</span>
+      <button class="renk" type="button" data-picker data-when="writing sent" aria-expanded="false" aria-controls="renkler" aria-label="baskı rengini seç"></button>
+      <div class="renkler" id="renkler" role="group" aria-label="baskı renkleri" hidden>
+        <button type="button" class="sw-1" data-colour="--color-sw-1" aria-pressed="true">mavi</button>
+        <button type="button" class="sw-2" data-colour="--color-sw-2" disabled>kırmızı, aylin’in</button>
+        <button type="button" class="sw-3" data-colour="--color-sw-3" disabled>yeşil, çetin’in</button>
+        <button type="button" class="sw-4" data-colour="--color-sw-4" aria-pressed="false">mor</button>
+        <button type="button" class="sw-5" data-colour="--color-sw-5" aria-pressed="false">petrol</button>
+        <button type="button" class="sw-6" data-colour="--color-sw-6" aria-pressed="false">siyah</button>
+      </div>
+      <button class="yazi" type="button" data-signout data-when="writing sent">çıkış</button>
+      <button class="yazi" type="button" data-signin data-when="visitor" hidden>giriş</button>
+    </nav>
+  </header>
+
+  <main class="fis">
+    <p class="fis-bas">kaldırım hikaye egzersizi</p>
+    <div class="hikaye">
+      <div class="kalem" data-n="1" data-w="mert"><p class="baslik" data-meta><span>mert</span><span class="adet">17</span></p>
+<p>I<br><br>
+Kaldırımın üçüncü taşı yerinden oynamıştı ve her sabah, tam altıyı on geçe, biri onu geri itiyordu.</p></div>
+      <div class="kalem" data-n="2" data-w="aylin"><p class="baslik" data-meta><span>aylin</span><span class="adet">17</span></p>
+<p>Nermin bunu ilk kez fark ettiğinde ekmek almaya iniyordu; elinde bozuk paralar, cebinde yazılmamış bir mektup vardı.</p></div>
+      <div class="kalem" data-n="3" data-w="cetin"><p class="baslik" data-meta><span>çetin</span><span class="adet">17</span></p>
+<p>Mektubun kime yazılmayacağını henüz bilmiyordu. Taşın altına bakmak aklına geldi, ama karşı kaldırımda onu izleyen bir kedi</p></div>
+      <div class="kalem" data-n="4" data-w="mert"><p class="baslik" data-meta><span>mert</span><span class="adet">17</span></p>
+<p>vardı: gri, tek gözlü, taşın sessiz bekçisi gibi oturuyordu.<br><br>
+II<br><br>
+O gece yağmur bir an bile dinmedi.</p></div>
+      <div class="kalem" data-n="5" data-w="aylin"><p class="baslik" data-meta><span>aylin</span><span class="adet">17</span></p>
+<p>Nermin pencereden taşa bakarken kedinin hiç ıslanmadığını gördü. Yağmur, sanki bir anlaşma varmış gibi, onun etrafından dolanıyordu.</p></div>
+      <div class="kalem" data-n="6" data-w="cetin"><p class="baslik" data-meta><span>çetin</span><span class="adet">17</span></p>
+<p>Sabaha karşı nihayet mektubu yazmaya oturdu. İlk cümleyi yazdı, sildi, yeniden yazdı: “Taşı her sabah ben itiyorum.”</p></div>
+      <div class="kalem" data-n="7" data-w="mert"><p class="baslik" data-meta><span>mert</span><span class="adet">17</span></p>
+<p>Ama bu doğru değildi. O sabah tam altıyı on geçe pencerede durmuş, taşın kendiliğinden yerine kaydığını görmüştü.</p></div>
+      <div class="kalem" data-n="8" data-w="aylin"><p class="baslik" data-meta><span>aylin</span><span class="adet">17</span></p>
+<p>Kedi başını kaldırdı. Nermin ilk kez onun tek gözünün aslında küçük bir anahtar deliği olduğunu fark etti</p></div>
+      <div class="kalem" data-n="9" data-w="cetin"><p class="baslik" data-meta><span>çetin</span><span class="adet">17</span></p>
+<p>; cebindeki bozuk paralardan biri, tam o deliğe uyacak kadar inceydi. Kaldırıma yalınayak indi, kedinin önüne eğildi ve</p></div>
+      <div class="kalem taslak"><p class="baslik"><span>mert</span><span class="adet"><span data-count>9</span><span data-when="writing">/17</span></span></p>
+<p><span data-w="mert" data-draft data-when="writing" contenteditable="true" role="textbox" aria-label="sıradaki on yedi kelimen">son parayı, sanki bir mektup atar gibi, yavaşça deliğe</span></p></div>
+    </div>
+
+    <div class="fis-alt">
+      <p class="satir"><span>toplam</span><span><span data-total="153">153</span> kelime</span></p>
+      <div class="alet" data-when="writing">
+        <button class="gonder" type="button" data-submit disabled>gönder</button>
+      </div>
+      <div class="alet" data-when="sent" hidden>
+        <p>sıra aylin’de.</p>
+        <a class="paylas" data-share href="https://wa.me/?text=Aylin%2C%20s%C4%B1ra%20sende.%20Ben%20yazd%C4%B1m.%20https%3A%2F%2Fmertgurgenyatagi.github.io%2Fkaldirim-hikaye-egzersizi%2F" target="_blank" rel="noopener">aylin’e haber ver</a>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

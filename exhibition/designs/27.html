@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kaldırım hikaye egzersizi</title>
+<meta name="description" content="mert, aylin ve çetin'in on yedişer kelimeyle sırayla yazdığı bitmeyen hikaye.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Hallmark · shape: app screen · genre: editorial · theme: custom · idea: "the front page of a paper that only ever prints one story: a masthead, a folio line whose only figure is the word count, the bylines in the three inks, and the story in columns" · vibe: "newsprint, masthead, one story"
+ * paper: oklch(93% 0.005 95) · accent: oklch(42% 0.13 245) · display: Abril Fatface · body: Libre Caslon Text
+ * nav: the account above the masthead, right, small · footer: the tools at the foot of the last column, where the story stops · signature: the masthead over a page that is all one story, its edition counted in words · states: writing, sent, visitor
+ * axes: light/high-contrast-serif/neutral · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S4 R4 V5 · weakest: S, a newspaper front is a known picture; it has no headline, no date and no price, because the story has none, and the folio line counts words instead of issues */
+:root {
+  --color-paper: oklch(93% 0.005 95);
+  --color-paper-2: oklch(89% 0.006 95);
+  --color-ink: oklch(19% 0.006 95);
+  --color-muted: oklch(40% 0.006 95);
+  --color-rule: oklch(19% 0.006 95);
+  --color-hair: oklch(74% 0.006 95);
+  --color-focus: oklch(42% 0.13 245);
+  --color-sw-1: oklch(42% 0.13 245);
+  --color-sw-2: oklch(48% 0.18 25);
+  --color-sw-3: oklch(38% 0.08 160);
+  --color-sw-4: oklch(42% 0.12 305);
+  --color-sw-5: oklch(45% 0.1 65);
+  --color-sw-6: oklch(19% 0.006 95);
+  --color-mert: var(--color-sw-1);
+  --color-aylin: var(--color-sw-2);
+  --color-cetin: var(--color-sw-3);
+  --font-display: "Abril Fatface", "Bodoni 72", serif;
+  --font-body: "Libre Caslon Text", Georgia, serif;
+}
+body { font-size: 1.125rem; }
+.gazete { max-width: 1280px; margin-inline: auto; padding: var(--space-xs) var(--space-xl) var(--space-2xl); }
+.ust { display: flex; justify-content: flex-end; font-size: 0.9375rem; }
+.hesap { position: relative; display: flex; align-items: center; gap: var(--space-xs); }
+.ad { font-style: italic; color: var(--color-mert); }
+.yazi { appearance: none; min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; color: var(--color-muted); cursor: pointer; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.yazi:hover { color: var(--color-ink); }
+.yazi:active { color: var(--color-mert); }
+.renk { appearance: none; inline-size: 44px; block-size: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.renk::before { content: ""; inline-size: 18px; block-size: 18px; background: radial-gradient(circle, var(--color-mert) 0 1.6px, transparent 2px) 0 0 / 5px 5px; outline: 1px solid var(--color-ink); transition: transform var(--dur-short) var(--ease-out); }
+.renk:hover::before { transform: scale(1.15); }
+.renk:active::before { transform: scale(0.9); }
+.renkler { position: absolute; top: 100%; right: 0; z-index: var(--z-dropdown); display: grid; min-inline-size: 12rem; padding: var(--space-xs) 0; background: var(--color-paper); border: 1px solid var(--color-ink); }
+.renkler button { appearance: none; min-height: 40px; padding: 0 var(--space-md); border: 0; background: none; color: var(--sw); font-size: 1rem; font-style: italic; text-align: left; cursor: pointer; white-space: nowrap; }
+.renkler button:hover { background: var(--color-paper-2); }
+.renkler button:active { background: var(--color-hair); }
+.renkler button[aria-pressed="true"] { font-style: normal; font-weight: 700; }
+.renkler button:disabled { opacity: 0.5; cursor: not-allowed; }
+.sw-1 { --sw: var(--color-sw-1); } .sw-2 { --sw: var(--color-sw-2); } .sw-3 { --sw: var(--color-sw-3); } .sw-4 { --sw: var(--color-sw-4); } .sw-5 { --sw: var(--color-sw-5); } .sw-6 { --sw: var(--color-sw-6); }
+.kunye { text-align: center; }
+.kunye h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(4rem, 11vw, 9.5rem); line-height: 0.9; }
+.folyo { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-sm); padding: var(--space-xs) 0; border-block: 3px double var(--color-rule); font-size: 0.9375rem; }
+.folyo span { font-variant-numeric: lining-nums tabular-nums; }
+.yazanlar { margin: var(--space-md) 0 var(--space-lg); text-align: center; font-size: 1rem; font-style: italic; color: var(--color-muted); }
+.yazanlar b { font-weight: 700; font-style: normal; }
+.yazanlar .m { color: var(--color-mert); } .yazanlar .a { color: var(--color-aylin); } .yazanlar .c { color: var(--color-cetin); }
+.sutunlar { columns: 3 18rem; column-gap: var(--space-xl); column-rule: 1px solid var(--color-hair); }
+.hikaye { line-height: 1.6; hyphens: manual; }
+.hikaye::first-letter { float: left; margin: 0.06em var(--space-xs) 0 0; font-family: var(--font-display); font-size: 4.1em; line-height: 0.8; color: var(--color-mert); }
+.hikaye [data-w="mert"] { color: var(--color-mert); }
+.hikaye [data-w="aylin"] { color: var(--color-aylin); }
+.hikaye [data-w="cetin"] { color: var(--color-cetin); }
+[data-draft]:not(:focus)::after { content: ""; display: inline-block; inline-size: 1.5px; block-size: 1.05em; margin-inline-start: 2px; vertical-align: -0.17em; background: var(--color-mert); animation: yanson 1.2s step-end 5; }
+@keyframes yanson { 50% { opacity: 0; } }
+.alet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); break-inside: avoid; font-size: 1rem; color: var(--color-muted); }
+.sayac { font-style: italic; font-variant-numeric: lining-nums tabular-nums; }
+.sayac b { font-style: normal; color: var(--color-ink); }
+.gonder, .paylas { appearance: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: 0; background: var(--color-ink); color: var(--color-paper); font: 700 1rem/1 var(--font-body); cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.gonder:hover, .paylas:hover { background: var(--color-mert); }
+.gonder:active, .paylas:active { background: var(--color-muted); }
+.gonder:disabled { opacity: 0.25; cursor: not-allowed; background: var(--color-ink); }
+.paylas:hover { background: var(--color-aylin); }
+@media (max-width: 40rem) {
+  body { font-size: 1.0625rem; }
+  .gazete { padding: var(--space-2xs) var(--space-md) var(--space-xl); }
+  .folyo { font-size: 0.875rem; }
+  .yazanlar { margin-bottom: var(--space-md); }
+}
+</style>
+<script src="kit.js" defer></script>
+</head>
+<body data-state="writing">
+<div class="gazete">
+  <div class="ust">
+    <nav class="hesap" aria-label="hesap">
+      <span class="ad" data-when="writing sent">mert</span>
+      <button class="renk" type="button" data-picker data-when="writing sent" aria-expanded="false" aria-controls="renkler" aria-label="mürekkebini seç"></button>
+      <div class="renkler" id="renkler" role="group" aria-label="mürekkepler" hidden>
+        <button type="button" class="sw-1" data-colour="--color-sw-1" aria-pressed="true">mavi</button>
+        <button type="button" class="sw-2" data-colour="--color-sw-2" disabled>kırmızı, aylin’in</button>
+        <button type="button" class="sw-3" data-colour="--color-sw-3" disabled>yeşil, çetin’in</button>
+        <button type="button" class="sw-4" data-colour="--color-sw-4" aria-pressed="false">mor</button>
+        <button type="button" class="sw-5" data-colour="--color-sw-5" aria-pressed="false">hardal</button>
+        <button type="button" class="sw-6" data-colour="--color-sw-6" aria-pressed="false">siyah</button>
+      </div>
+      <button class="yazi" type="button" data-signout data-when="writing sent">çıkış</button>
+      <button class="yazi" type="button" data-signin data-when="visitor" hidden>giriş</button>
+    </nav>
+  </div>
+
+  <header class="kunye">
+    <h1>kaldırım</h1>
+    <p class="folyo"><span>hikaye egzersizi</span><span><span data-total="153">153</span> kelime</span></p>
+  </header>
+  <p class="yazanlar">yazanlar <b class="m">mert</b>, <b class="a">aylin</b> ve <b class="c">çetin</b></p>
+
+  <main class="sutunlar">
+    <p class="hikaye"><span data-n="1" data-w="mert">I<br><br>
+Kaldırımın üçüncü taşı yerinden oynamıştı ve her sabah, tam altıyı on geçe, biri onu geri itiyordu.</span>
+<span data-n="2" data-w="aylin">Nermin bunu ilk kez fark ettiğinde ekmek almaya iniyordu; elinde bozuk paralar, cebinde yazılmamış bir mektup vardı.</span>
+<span data-n="3" data-w="cetin">Mektubun kime yazılmayacağını henüz bilmiyordu. Taşın altına bakmak aklına geldi, ama karşı kaldırımda onu izleyen bir kedi</span>
+<span data-n="4" data-w="mert">vardı: gri, tek gözlü, taşın sessiz bekçisi gibi oturuyordu.<br><br>
+II<br><br>
+O gece yağmur bir an bile dinmedi.</span>
+<span data-n="5" data-w="aylin">Nermin pencereden taşa bakarken kedinin hiç ıslanmadığını gördü. Yağmur, sanki bir anlaşma varmış gibi, onun etrafından dolanıyordu.</span>
+<span data-n="6" data-w="cetin">Sabaha karşı nihayet mektubu yazmaya oturdu. İlk cümleyi yazdı, sildi, yeniden yazdı: “Taşı her sabah ben itiyorum.”</span>
+<span data-n="7" data-w="mert">Ama bu doğru değildi. O sabah tam altıyı on geçe pencerede durmuş, taşın kendiliğinden yerine kaydığını görmüştü.</span>
+<span data-n="8" data-w="aylin">Kedi başını kaldırdı. Nermin ilk kez onun tek gözünün aslında küçük bir anahtar deliği olduğunu fark etti</span><span data-n="9" data-w="cetin">; cebindeki bozuk paralardan biri, tam o deliğe uyacak kadar inceydi. Kaldırıma yalınayak indi, kedinin önüne eğildi ve</span>
+<span data-w="mert" data-draft data-when="writing" contenteditable="true" role="textbox" aria-label="sıradaki on yedi kelimen">son parayı, sanki bir mektup atar gibi, yavaşça deliğe</span></p>
+
+    <div class="alet" data-when="writing">
+      <p class="sayac"><b data-count>9</b> / 17</p>
+      <button class="gonder" type="button" data-submit disabled>gönder</button>
+    </div>
+    <div class="alet" data-when="sent" hidden>
+      <p class="sayac">sıra aylin’de.</p>
+      <a class="paylas" data-share href="https://wa.me/?text=Aylin%2C%20s%C4%B1ra%20sende.%20Ben%20yazd%C4%B1m.%20https%3A%2F%2Fmertgurgenyatagi.github.io%2Fkaldirim-hikaye-egzersizi%2F" target="_blank" rel="noopener">aylin’e haber ver</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kaldırım hikaye egzersizi</title>
+<meta name="description" content="mert, aylin ve çetin'in on yedişer kelimeyle sırayla yazdığı bitmeyen hikaye.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Hallmark · shape: app screen · genre: editorial · theme: custom · idea: "the story is lettered on a street sign: a navy enamel plate with a white frame and four screws, screwed to a plaster wall, and the counter is the door number beside it" · vibe: "enamel sign, plaster wall, door number"
+ * paper: oklch(90% 0.012 80) · accent: oklch(32% 0.1 262) · display: Barlow Semi Condensed · body: Barlow Semi Condensed
+ * nav: the account on the wall above the sign, right · footer: the door plate that reads 9 / 17 and a red plate that sends, under the sign · signature: the enamel plate, framed and screwed, whose top band is the key · states: writing, sent, visitor
+ * axes: light/grotesk-sans/chromatic-blue · posture: committed · contrast: pass · surface: enamel · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: R, white on navy at length is heavy; the measure is held short, the leading open and the face a semi condensed one made for signs */
+:root {
+  --color-paper: oklch(90% 0.012 80);
+  --color-paper-2: oklch(86% 0.014 80);
+  --color-ink: oklch(27% 0.012 80);
+  --color-muted: oklch(42% 0.012 80);
+  --color-rule: oklch(78% 0.014 80);
+  --color-plate: oklch(32% 0.1 262);
+  --color-plate-2: oklch(38% 0.1 262);
+  --color-enamel: oklch(97% 0.005 250);
+  --color-screw: oklch(74% 0.01 250);
+  --color-red: oklch(50% 0.18 27);
+  --color-focus: oklch(50% 0.18 27);
+  --color-sw-1: oklch(97% 0.005 250);
+  --color-sw-2: oklch(86% 0.13 95);
+  --color-sw-3: oklch(80% 0.09 220);
+  --color-sw-4: oklch(82% 0.12 150);
+  --color-sw-5: oklch(80% 0.1 15);
+  --color-sw-6: oklch(82% 0.12 60);
+  --color-mert: var(--color-sw-1);
+  --color-aylin: var(--color-sw-2);
+  --color-cetin: var(--color-sw-3);
+  --font-body: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --screws: radial-gradient(circle at 20px 20px, var(--color-screw) 0 3px, transparent 3.5px), radial-gradient(circle at calc(100% - 20px) 20px, var(--color-screw) 0 3px, transparent 3.5px), radial-gradient(circle at 20px calc(100% - 20px), var(--color-screw) 0 3px, transparent 3.5px), radial-gradient(circle at calc(100% - 20px) calc(100% - 20px), var(--color-screw) 0 3px, transparent 3.5px);
+}
+body { font-size: 1.75rem; font-weight: 500; }
+.duvar { max-width: 1200px; margin-inline: auto; padding: var(--space-md) var(--space-xl) var(--space-2xl); }
+.ust { display: flex; justify-content: flex-end; margin-bottom: var(--space-lg); font-size: 1.0625rem; }
+.hesap { position: relative; display: flex; align-items: center; gap: var(--space-xs); }
+.ad { font-weight: 600; }
+.yazi { appearance: none; min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; color: var(--color-muted); cursor: pointer; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.yazi:hover { color: var(--color-ink); }
+.yazi:active { color: var(--color-plate); }
+.renk { appearance: none; inline-size: 44px; block-size: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.renk::before { content: ""; inline-size: 26px; block-size: 20px; border-radius: 4px; background: var(--color-plate); box-shadow: inset 0 0 0 4px var(--color-plate), inset 0 0 0 20px var(--color-mert); transition: transform var(--dur-short) var(--ease-out); }
+.renk:hover::before { transform: scale(1.1); }
+.renk:active::before { transform: scale(0.92); }
+.renkler { position: absolute; top: 100%; right: 0; z-index: var(--z-dropdown); display: grid; min-inline-size: 12rem; padding: var(--space-sm) var(--space-xs); border-radius: 8px; background: var(--color-plate); outline: 2px solid var(--color-enamel); outline-offset: -6px; }
+.renkler button { appearance: none; min-height: 40px; padding: 0 var(--space-md); border: 0; border-radius: 4px; background: none; color: var(--sw); font-size: 1.125rem; font-weight: 600; text-align: left; cursor: pointer; white-space: nowrap; }
+.renkler button:hover { background: var(--color-plate-2); }
+.renkler button:active { background: var(--color-plate-2); transform: translateY(1px); }
+.renkler button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 0.25em; }
+.renkler button:disabled { opacity: 0.5; cursor: not-allowed; }
+.sw-1 { --sw: var(--color-sw-1); } .sw-2 { --sw: var(--color-sw-2); } .sw-3 { --sw: var(--color-sw-3); } .sw-4 { --sw: var(--color-sw-4); } .sw-5 { --sw: var(--color-sw-5); } .sw-6 { --sw: var(--color-sw-6); }
+.levha { padding: var(--space-xl) var(--space-3xl) var(--space-2xl); border-radius: 22px; background: var(--screws), var(--color-plate); color: var(--color-enamel); outline: 3px solid var(--color-enamel); outline-offset: -14px; }
+.bant { display: flex; justify-content: center; gap: var(--space-xl); margin: 0 auto var(--space-xl); padding-bottom: var(--space-sm); border-bottom: 3px solid var(--color-enamel); max-width: 60ch; font-size: 1.125rem; font-weight: 600; }
+.bant .m { color: var(--color-mert); } .bant .a { color: var(--color-aylin); } .bant .c { color: var(--color-cetin); }
+.hikaye { max-width: 60ch; margin-inline: auto; line-height: 1.45; }
+.hikaye [data-w="mert"] { color: var(--color-mert); }
+.hikaye [data-w="aylin"] { color: var(--color-aylin); }
+.hikaye [data-w="cetin"] { color: var(--color-cetin); }
+.levha :focus-visible { outline-color: var(--color-sw-2); }
+[data-draft]:not(:focus)::after { content: ""; display: inline-block; inline-size: 3px; block-size: 0.95em; margin-inline-start: 3px; vertical-align: -0.12em; background: var(--color-mert); animation: yanson 1s step-end 5; }
+@keyframes yanson { 50% { opacity: 0; } }
+.alt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md) var(--space-lg); margin-top: var(--space-lg); font-size: 1.0625rem; }
+.toplam { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.plakalar { display: flex; align-items: center; gap: var(--space-md); }
+.kapi { display: grid; place-items: center; min-inline-size: 7.5rem; padding: var(--space-sm) var(--space-lg); border-radius: 12px; background: var(--color-plate); color: var(--color-enamel); outline: 2px solid var(--color-enamel); outline-offset: -6px; font-size: 2.25rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.kapi small { font-size: 0.5em; }
+.gonder, .paylas { appearance: none; display: inline-flex; align-items: center; min-height: 56px; padding: 0 var(--space-lg); border: 0; border-radius: 12px; background: var(--color-red); color: var(--color-enamel); outline: 2px solid var(--color-enamel); outline-offset: -6px; font: 600 1.25rem/1 var(--font-body); cursor: pointer; white-space: nowrap; text-decoration: none; transition: transform var(--dur-micro) var(--ease-out), filter var(--dur-short) var(--ease-out); }
+.gonder:hover, .paylas:hover { filter: brightness(1.12); }
+.gonder:active, .paylas:active { transform: translateY(2px); }
+.gonder:focus-visible, .paylas:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+.gonder:disabled { opacity: 0.35; cursor: not-allowed; transform: none; filter: none; }
+.paylas { background: var(--color-plate); color: var(--color-aylin); }
+.sira { font-size: 1.25rem; font-weight: 600; }
+@media (max-width: 40rem) {
+  body { font-size: 1.3125rem; }
+  .duvar { padding: var(--space-xs) var(--space-xs) var(--space-xl); }
+  .ust { margin-bottom: var(--space-xs); }
+  .levha { padding: var(--space-xl) var(--space-lg) var(--space-xl); border-radius: 16px; outline-offset: -9px; }
+  .bant { gap: var(--space-lg); margin-bottom: var(--space-lg); font-size: 1rem; }
+  .alt { padding-inline: var(--space-xs); }
+  .plakalar { inline-size: 100%; justify-content: space-between; }
+  .kapi { font-size: 1.875rem; }
+}
+</style>
+<script src="kit.js" defer></script>
+</head>
+<body data-state="writing">
+<div class="duvar">
+  <header class="ust">
+    <nav class="hesap" aria-label="hesap">
+      <span class="ad" data-when="writing sent">mert</span>
+      <button class="renk" type="button" data-picker data-when="writing sent" aria-expanded="false" aria-controls="renkler" aria-label="emaye rengini seç"></button>
+      <div class="renkler" id="renkler" role="group" aria-label="emaye renkleri" hidden>
+        <button type="button" class="sw-1" data-colour="--color-sw-1" aria-pressed="true">beyaz</button>
+        <button type="button" class="sw-2" data-colour="--color-sw-2" disabled>sarı, aylin’in</button>
+        <button type="button" class="sw-3" data-colour="--color-sw-3" disabled>gök, çetin’in</button>
+        <button type="button" class="sw-4" data-colour="--color-sw-4" aria-pressed="false">nane</button>
+        <button type="button" class="sw-5" data-colour="--color-sw-5" aria-pressed="false">pembe</button>
+        <button type="button" class="sw-6" data-colour="--color-sw-6" aria-pressed="false">kayısı</button>
+      </div>
+      <button class="yazi" type="button" data-signout data-when="writing sent">çıkış</button>
+      <button class="yazi" type="button" data-signin data-when="visitor" hidden>giriş</button>
+    </nav>
+  </header>
+
+  <main class="levha">
+    <ul class="bant" aria-label="kimin rengi hangisi">
+      <li class="m">mert</li>
+      <li class="a">aylin</li>
+      <li class="c">çetin</li>
+    </ul>
+    <p class="hikaye"><span data-n="1" data-w="mert">I<br><br>
+Kaldırımın üçüncü taşı yerinden oynamıştı ve her sabah, tam altıyı on geçe, biri onu geri itiyordu.</span>
+<span data-n="2" data-w="aylin">Nermin bunu ilk kez fark ettiğinde ekmek almaya iniyordu; elinde bozuk paralar, cebinde yazılmamış bir mektup vardı.</span>
+<span data-n="3" data-w="cetin">Mektubun kime yazılmayacağını henüz bilmiyordu. Taşın altına bakmak aklına geldi, ama karşı kaldırımda onu izleyen bir kedi</span>
+<span data-n="4" data-w="mert">vardı: gri, tek gözlü, taşın sessiz bekçisi gibi oturuyordu.<br><br>
+II<br><br>
+O gece yağmur bir an bile dinmedi.</span>
+<span data-n="5" data-w="aylin">Nermin pencereden taşa bakarken kedinin hiç ıslanmadığını gördü. Yağmur, sanki bir anlaşma varmış gibi, onun etrafından dolanıyordu.</span>
+<span data-n="6" data-w="cetin">Sabaha karşı nihayet mektubu yazmaya oturdu. İlk cümleyi yazdı, sildi, yeniden yazdı: “Taşı her sabah ben itiyorum.”</span>
+<span data-n="7" data-w="mert">Ama bu doğru değildi. O sabah tam altıyı on geçe pencerede durmuş, taşın kendiliğinden yerine kaydığını görmüştü.</span>
+<span data-n="8" data-w="aylin">Kedi başını kaldırdı. Nermin ilk kez onun tek gözünün aslında küçük bir anahtar deliği olduğunu fark etti</span><span data-n="9" data-w="cetin">; cebindeki bozuk paralardan biri, tam o deliğe uyacak kadar inceydi. Kaldırıma yalınayak indi, kedinin önüne eğildi ve</span>
+<span data-w="mert" data-draft data-when="writing" contenteditable="true" role="textbox" aria-label="sıradaki on yedi kelimen">son parayı, sanki bir mektup atar gibi, yavaşça deliğe</span></p>
+  </main>
+
+  <footer class="alt">
+    <p class="toplam"><span data-total="153">153</span> kelime</p>
+    <div class="plakalar" data-when="writing">
+      <p class="kapi"><span><span data-count>9</span><small> / 17</small></span></p>
+      <button class="gonder" type="button" data-submit disabled>gönder</button>
+    </div>
+    <div class="plakalar" data-when="sent" hidden>
+      <p class="sira">sıra aylin’de.</p>
+      <a class="paylas" data-share href="https://wa.me/?text=Aylin%2C%20s%C4%B1ra%20sende.%20Ben%20yazd%C4%B1m.%20https%3A%2F%2Fmertgurgenyatagi.github.io%2Fkaldirim-hikaye-egzersizi%2F" target="_blank" rel="noopener">aylin’e haber ver</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
