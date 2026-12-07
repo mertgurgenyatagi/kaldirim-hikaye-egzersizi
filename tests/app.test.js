@@ -141,3 +141,34 @@ test('the theme button and the name switches', async () => {
   $('[data-goster="aylin"]').click();
   assert.ok(window.document.body.classList.contains('goster-aylin'));
 });
+
+// A drag, or a click in the gap between two lines, ends in a click on the paragraph itself.
+test('selecting text or placing the cursor is never overridden by a jump to the end', async () => {
+  const { $, window, type } = await open({ uid: 'aylin', turns: [turn(0, 'mert')] });
+  const draft = $('[data-draft]');
+  draft.tabIndex = 0; // jsdom only focuses elements with a tab index
+  type('bir iki üç');
+  draft.focus();
+  const sel = window.getSelection();
+  const clickStory = () => $('#hikaye').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  sel.setBaseAndExtent(draft.firstChild, 0, draft.firstChild, 3);
+  clickStory();
+  assert.equal(sel.toString(), 'bir', 'a selection in the draft survives');
+
+  sel.collapse(draft.firstChild, 2);
+  clickStory();
+  assert.equal(sel.anchorOffset, 2, 'a cursor placed inside the draft stays there');
+
+  const older = $('#hikaye span').firstChild;
+  sel.setBaseAndExtent(older, 0, older, 4);
+  clickStory();
+  assert.equal(sel.toString(), older.data.slice(0, 4), 'a selection in the story survives');
+
+  draft.blur();
+  sel.collapse(older, 0);
+  clickStory();
+  assert.equal(window.document.activeElement, draft, 'a plain click on empty space still starts writing');
+  sel.modify?.('move', 'forward', 'character');
+  assert.ok(sel.anchorNode === draft || draft.contains(sel.anchorNode));
+});

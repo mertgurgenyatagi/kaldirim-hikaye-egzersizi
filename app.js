@@ -317,7 +317,13 @@ export function start(store) {
   showTheme();
 
   // A tap on the empty part of the window puts the cursor at the end of the story.
-  pane.addEventListener('click', (e) => { if (draft && (e.target === pane || e.target === story)) focusDraft(); });
+  // Dragging a selection, or clicking between two lines, also lands here and must be left alone.
+  pane.addEventListener('click', (e) => {
+    if (!draft || (e.target !== pane && e.target !== story)) return;
+    const sel = window.getSelection();
+    if (!sel.isCollapsed || (document.activeElement === draft && draft.contains(sel.anchorNode))) return;
+    focusDraft();
+  });
 
   // The page never scrolls, so shrink it when a phone keyboard covers the bottom.
   window.visualViewport?.addEventListener('resize', () => {
