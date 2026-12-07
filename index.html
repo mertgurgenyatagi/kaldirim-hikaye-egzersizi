@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>kaldırım hikaye egzersizi</title>
+<meta name="description" content="mert, aylin ve çetin'in on yedişer kelimeyle sırayla yazdığı bitmeyen hikaye.">
+<meta name="theme-color" content="">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Before the first paint, so a dark page never flashes white.
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch { document.documentElement.dataset.theme = 'light'; }
+</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="ust">
+  <h1 class="baslik">kaldırım hikaye egzersizi</h1>
+  <nav class="hesap" aria-label="hesap">
+    <button class="yazi" type="button" id="tema">gece</button>
+    <span id="ben" hidden></span>
+    <button class="renk" type="button" id="renk" aria-expanded="false" aria-controls="renkler" aria-label="rengini seç" hidden></button>
+    <div class="renkler" id="renkler" role="group" aria-label="renkler" hidden></div>
+    <button class="yazi" type="button" id="cikis" hidden>çıkış</button>
+    <button class="yazi" type="button" id="giris">giriş</button>
+    <form class="girisform" id="girisform" hidden>
+      <input name="ad" aria-label="kullanıcı adı" placeholder="ad" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+      <input name="sifre" type="password" aria-label="şifre" placeholder="şifre" autocomplete="current-password" required>
+      <button class="yazi" type="submit">gir</button>
+      <span id="girishata" role="status"></span>
+    </form>
+  </nav>
+</header>
+
+<main class="orta">
+  <div class="pencere" id="pencere"><p class="hikaye" id="hikaye"></p></div>
+  <aside class="defter-kutu" aria-label="kim, ne zaman yazdı"><ol class="defter" id="defter"></ol></aside>
+</main>
+
+<footer class="kunye">
+  <p class="toplam" id="toplam"></p>
+  <div class="kim" role="group" aria-label="kimin yazdığını göster">
+    <button type="button" data-goster="mert" aria-pressed="false"><span data-w="mert">mert</span></button>
+    <button type="button" data-goster="aylin" aria-pressed="false"><span data-w="aylin">aylin</span></button>
+    <button type="button" data-goster="cetin" aria-pressed="false"><span data-w="cetin">çetin</span></button>
+  </div>
+</footer>
+</body>
+</html>

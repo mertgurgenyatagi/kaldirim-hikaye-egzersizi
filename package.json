@@ -1,0 +1,11 @@
+{
+  "name": "kaldirim-hikaye-egzersizi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

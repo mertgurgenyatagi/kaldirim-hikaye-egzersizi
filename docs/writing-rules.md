@@ -52,7 +52,7 @@ If built, keep it as simple as possible:
 - A turn can't be deleted, only edited.
 - No edit history is kept. The edited text replaces the original.
 - Other people see edits only when they reload. Nothing updates live.
-- The date and time of each submission (and of the last edit) are stored but never shown on the site.
+- The date and time of each submission (and of the last edit) are stored. Only the **date** of submission is shown, in the log on wide screens. Times are never shown.
 
 ## Chapters
 

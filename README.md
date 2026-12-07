@@ -6,10 +6,9 @@ A one-page website where three members of the writers' collective **Kaldırım Y
 
 | | |
 |---|---|
-| Specification | **Done.** Gathered over six questionnaires. The docs below are the source of truth. |
-| Code | **Not started.** Nothing in this repo runs yet. |
-| Target | Live **tonight, 2026-12-07**, at `https://mertgurgenyatagi.github.io/kaldirim-hikaye-egzersizi/` |
-| Design | Deferred. Ship a bare, neutral layout first. The colour display and overall look come in a later design stage. |
+| Specification | **Done.** The docs below are the source of truth. |
+| Code | **Built.** Tested against the real Firebase project. |
+| Address | `https://mertgurgenyatagi.github.io/kaldirim-hikaye-egzersizi/` (GitHub Pages, root of `main`) |
 
 ## Read these first
 
@@ -32,34 +31,34 @@ The raw answers they're based on are in [docs/questionnaire_answers/](docs/quest
 - **Editing:** a writer can edit their latest turn (still exactly 17 words) until the next writer submits. No deleting, no history.
 - **Reading:** public. The page opens at the end of the story. Updates appear on reload only, never live. The total word count is visible to everyone.
 - **Sharing:** after submitting, the writer gets a WhatsApp button with "X, sıra sende. Ben yazdım." + the site link, until the next writer submits. This is the only notification.
-- **Drafts:** optional. Build them only if they're cheap, otherwise drop them. The site must stay lightweight.
-- **UI:** Turkish, all lowercase, one page. Sign-in, colour picker and sign-out sit in the top right.
+- **Drafts:** saved as you type, so they follow a writer between devices.
+- **UI:** Turkish, all lowercase, one page that never scrolls. Light and dark. Sign-in, colour picker and sign-out sit in the top right.
 
-## Going live: checklist
+## Going live
 
-1. **Firebase** (Mert will grant access): create a *new* project on the free Spark plan. Enable Email/Password auth and Cloud Firestore.
-2. **Accounts:** in the Firebase console, create `mert@kaldirim.invalid`, `aylin@kaldirim.invalid` and `cetin@kaldirim.invalid`. **Mert has the passwords. They are deliberately not in this repo.**
-3. **Firestore:** add `writers/{uid}` docs (first name, position 0/1/2, default colour) and the security rules described in [architecture.md](docs/architecture.md#data-model-proposed).
-4. **Site:** build the single page (`index.html` + JS + CSS) at the repo root, with the Firebase web config in the client.
-5. **Auth domain:** add `mertgurgenyatagi.github.io` to Firebase Auth's authorized domains.
-6. **Pages:** enable GitHub Pages for this repo and serve the branch root.
-7. Check it on desktop and on a phone. Then Mert writes the first 17 words.
+1. Accounts: `node tools/accounts.mjs` and type the three passwords. **Mert has them. They are deliberately not in this repo.**
+2. GitHub Pages: in the repo settings, deploy from the branch `main`, `/ (root)`.
+3. Check it on desktop and on a phone. Then Mert writes the first 17 words.
 
-## Not in this repo
-
-- **Passwords:** Mert holds them.
-- **Firebase access:** Mert grants it.
-- **The custom domain:** to be bought later. When it is, update the share link and the authorized domains.
-
-## Repo layout and branches
+## Working on it
 
 ```
-README.md                  this handover
-docs/                      the specification (see table above)
-docs/questionnaire_answers answers to questionnaires 01–06 (passwords removed)
-docs/questionnaire/        the questionnaire page used to gather the spec (not part of the site)
+npm install && npm test      word rules and page behaviour (no browser, so not the look)
+python -m http.server 5000   the site on http://localhost:5000, against the real data
+firebase deploy              security rules and sign-in settings
 ```
 
-The branches are `main` → `development` → `questionnaires`. The specification work was done on `questionnaires` and hasn't been committed yet.
+## Repo layout
 
-Note: if Pages serves the branch root, everything under `docs/` is publicly reachable too, the answer files included. That's harmless now that the passwords are gone. Move or exclude `docs/` if that's unwanted.
+```
+index.html style.css           the page
+app.js words.js store.js       behaviour, writing rules, data access
+main.js firebase-config.js     Firebase wiring
+firestore.rules firebase.json  who may write what
+tools/accounts.mjs             creates the accounts / resets passwords
+tests/                         npm test
+docs/                          the specification
+exhibition/                    the 35 designs; 14 won
+```
+
+Pages serves the repo root, so everything here, `docs/` included, is publicly reachable. There are no secrets in it.

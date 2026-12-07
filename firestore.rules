@@ -1,0 +1,60 @@
+rules_version = '2';
+// The three writer accounts have fixed uids (tools/accounts.mjs creates them).
+// Anyone else who gets hold of the public API key gets a random uid and can write nothing.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function order() { return ['mert', 'aylin', 'cetin']; }
+    function isWriter() { return request.auth != null && request.auth.uid in order(); }
+    // Only a sanity check: the client is what counts exactly 17 words.
+    function goodText(t) { return t is string && t.size() <= 3000 && t.split('[ \t\r\n]+').size() >= 17; }
+    function hasTurn(n) { return exists(/databases/$(database)/documents/turns/$(string(n))); }
+
+    match /turns/{id} {
+      allow read: if true;
+      allow create: if isWriter()
+        && request.resource.data.keys().hasOnly(['n', 'author', 'text', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['n', 'author', 'text', 'createdAt', 'updatedAt'])
+        && request.resource.data.n is int
+        && request.resource.data.n >= 0
+        && id == string(request.resource.data.n)
+        && request.resource.data.author == request.auth.uid
+        && order()[request.resource.data.n % 3] == request.auth.uid
+        && (request.resource.data.n == 0 || hasTurn(request.resource.data.n - 1))
+        && goodText(request.resource.data.text)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      // Your latest turn stays editable until the next one exists. Nothing is ever deleted.
+      allow update: if isWriter()
+        && resource.data.author == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'updatedAt'])
+        && !hasTurn(resource.data.n + 1)
+        && goodText(request.resource.data.text)
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /drafts/{uid} {
+      allow read, delete: if isWriter() && request.auth.uid == uid;
+      allow create, update: if isWriter() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['n', 'text'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 3000;
+    }
+
+    match /settings/colours {
+      function palette() { return ['mavi', 'mor', 'kirmizi', 'yesil', 'toprak', 'deniz']; }
+      function good(d) {
+        return d.keys().hasOnly(order()) && d.keys().hasAll(order())
+          && d.mert in palette() && d.aylin in palette() && d.cetin in palette()
+          && d.mert != d.aylin && d.mert != d.cetin && d.aylin != d.cetin;
+      }
+      // A writer may change only their own colour.
+      function ownOnly(before) {
+        return request.resource.data.diff(before).affectedKeys().hasOnly([request.auth.uid]);
+      }
+      allow read: if true;
+      allow create: if isWriter() && good(request.resource.data)
+        && ownOnly({'mert': 'mavi', 'aylin': 'mor', 'cetin': 'kirmizi'});
+      allow update: if isWriter() && good(request.resource.data) && ownOnly(resource.data);
+    }
+  }
+}

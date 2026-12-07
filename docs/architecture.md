@@ -6,29 +6,27 @@ Where the site runs, where data lives, and how the rules are enforced. Everythin
 
 - **GitHub Pages**, served from this repository (`kaldirim-hikaye-egzersizi`) at **`https://mertgurgenyatagi.github.io/kaldirim-hikaye-egzersizi/`**. Mert confirmed this address is fine until a domain is bought.
 - A cheap custom domain will be pointed at it later. When that happens, add the domain to Firebase Auth's authorized domains and update the link in the share message.
-- The site is static: HTML, CSS and JS that talk to Firebase directly from the browser, with the Firebase JS SDK loaded from its CDN. There's no build step unless one becomes necessary.
+- The site is static: HTML, CSS and JS that talk to Firebase directly from the browser, with the Firebase JS SDK loaded from its CDN (the lite Firestore build, which has no live listeners). There's no build step.
 - The Firebase web config (apiKey etc.) is public by design and goes in the client code. Security comes from the Firestore rules.
 
-## Backend: Firebase (new project, Spark/free plan)
+## Backend: Firebase (project `kaldirim-hikaye`, Spark/free plan)
 
 - **Firebase Authentication** (email/password) handles the three writer accounts. Persistence is local, so writers stay signed in until they sign out. See [accounts](accounts.md) for the username → email mapping.
 - **Cloud Firestore** stores the story, drafts and settings.
 - **No Cloud Functions**, since they need the paid Blaze plan. All enforcement happens in **Firestore security rules**, plus client-side checks.
-- Mert will give direct access to the Firebase project.
+- The database is in `europe-west3` (Frankfurt). Rules and sign-in settings deploy with `firebase deploy`.
 
-## Data model (proposed)
+## Data model
 
 | Path | Contents | Read | Write |
 |---|---|---|---|
-| `writers/{uid}` | first name, position in order (0/1/2), colour | everyone | that writer (colour only, and only if no one else has it) |
-| `turns/{n}` | `n`, author uid, text, `createdAt`, `updatedAt` | everyone | create: only the writer whose position is `n mod 3`, only if `turns/{n-1}` exists (or `n = 0` for Mert). Update: the author only, only while `turns/{n+1}` doesn't exist. Never deleted. |
-| `drafts/{uid}` *(optional: only if drafts are built)* | text, `updatedAt` | that writer | that writer |
-| `meta/story` | turn count, total word count | everyone | updated in the same batch as a turn |
+| `turns/{n}` | `n`, author id, text, `createdAt`, `updatedAt` | everyone | create: only the writer whose position is `n mod 3`, only if turn `n-1` exists. Update: the author only, text only, only while turn `n+1` doesn't exist. Never deleted. |
+| `drafts/{writer}` | `n` (the turn it was written for), text | that writer | that writer |
+| `settings/colours` | one colour key per writer | everyone | a writer, their own key only, never a colour another holds |
 
-Notes:
-- The order is derived: turn `n` belongs to `writers[n mod 3]`, with Mert = 0, Aylin = 1, Çetin = 2. So "whose turn" is simply the turn count mod 3.
-- Timestamps are stored (`createdAt`, `updatedAt`) but never displayed.
-- The 17-word rule is enforced in the client. Firestore rules can only check it roughly (they have `split` and `matches`, but no Unicode-aware word counting), so the client is the real gate and the rules act as a sanity check.
+- Writer ids are fixed: `mert`, `aylin`, `cetin`. Order and permissions come from them, so there is no `writers` collection.
+- The total word count is computed in the browser from the turns.
+- The 17-word rule is enforced in the client. [firestore.rules](../firestore.rules) only checks it roughly, because rules can't count words in a Unicode-aware way.
 
 ## Reads and the free-tier budget
 
