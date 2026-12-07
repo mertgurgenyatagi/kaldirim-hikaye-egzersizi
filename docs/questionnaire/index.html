@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaldırım · Questionnaire</title>
+<meta name="claude:search" content="A five-question questionnaire for planning a collaborative writing website, with a text box under each question and a button that copies all answers as plain text. Dark pavement-at-night look with chalk-white serif type and a warm streetlamp glow. A reusable survey or intake form whose questions change each round.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --asphalt: #141519;
+    --asphalt-2: #1c1d22;
+    --stone: #2a2b31;
+    --chalk: #ece6d9;
+    --chalk-dim: #a39d91;
+    --chalk-faint: #5f5b54;
+    --lamp: #f2a541;
+    --lamp-glow: rgba(242, 165, 65, 0.18);
+    --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--asphalt);
+    color: var(--chalk);
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Paving stones: offset courses, barely visible */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px),
+      linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px),
+      linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px);
+    background-size: 100% 56px, 112px 112px, 112px 112px;
+    background-position: 0 0, 0 0, 56px 56px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.25));
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.25));
+  }
+
+  /* Streetlamp pool of light + grain */
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 45% at 78% -5%, rgba(242,165,65,0.16), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 0% 100%, rgba(120,130,160,0.06), transparent 70%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(40px, 9vw, 96px) clamp(20px, 5vw, 40px) 140px;
+  }
+
+  /* ---------- Header ---------- */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--chalk-dim);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--stone);
+  }
+  .masthead .dot { color: var(--lamp); }
+
+  header.title {
+    margin: clamp(36px, 7vw, 64px) 0 clamp(40px, 7vw, 72px);
+    opacity: 0; transform: translateY(8px);
+    animation: rise 0.9s cubic-bezier(.2,.7,.2,1) 0.05s forwards;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lamp);
+    margin: 0 0 18px;
+  }
+  h1 {
+    font-weight: 300;
+    font-size: clamp(44px, 10vw, 92px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    margin: 0;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--lamp);
+    text-shadow: 0 0 40px var(--lamp-glow);
+  }
+  .lede {
+    margin: 26px 0 0;
+    max-width: 34em;
+    font-size: clamp(17px, 2.3vw, 19px);
+    line-height: 1.55;
+    font-weight: 350;
+    color: var(--chalk-dim);
+  }
+
+  /* ---------- Questions ---------- */
+  ol.questions { list-style: none; margin: 0; padding: 0; }
+
+  .q {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0 20px;
+    padding: 34px 0 30px;
+    border-top: 1px dashed var(--stone);
+    opacity: 0; transform: translateY(10px);
+    animation: rise 0.8s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .q:first-child { border-top: none; padding-top: 0; }
+
+  .q-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--chalk-faint);
+    padding-top: 7px;
+    transition: color .3s;
+  }
+  .q-num b {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--chalk-faint);
+    margin-bottom: 4px;
+    transition: color .3s, text-shadow .3s;
+  }
+  .q.answered .q-num b { color: var(--lamp); text-shadow: 0 0 24px var(--lamp-glow); }
+  .q:focus-within .q-num b { color: var(--chalk); }
+
+  .q label {
+    display: block;
+    font-size: clamp(19px, 2.8vw, 23px);
+    line-height: 1.35;
+    font-weight: 420;
+    letter-spacing: -0.005em;
+    margin: 0 0 16px;
+  }
+  .q .hint {
+    display: block;
+    font-size: 15px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--chalk-dim);
+    margin: 0 0 18px;
+    line-height: 1.5;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 108px;
+    resize: none;
+    overflow: hidden;
+    padding: 14px 16px;
+    font: 400 17px/1.6 var(--serif);
+    color: var(--chalk);
+    background: rgba(255,255,255,0.022);
+    border: 1px solid var(--stone);
+    border-radius: 3px;
+    caret-color: var(--lamp);
+    transition: border-color .25s, background .25s, box-shadow .25s;
+  }
+  textarea::placeholder { color: var(--chalk-faint); font-style: italic; }
+  textarea:hover { border-color: #3a3b42; }
+  textarea:focus {
+    outline: none;
+    border-color: rgba(242,165,65,0.55);
+    background: rgba(255,255,255,0.035);
+    box-shadow: 0 0 0 4px rgba(242,165,65,0.07);
+  }
+
+  .meta {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--chalk-faint);
+  }
+
+  /* ---------- Footer / copy ---------- */
+  .finish {
+    margin-top: 28px;
+    padding-top: 36px;
+    border-top: 1px solid var(--stone);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .progress {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--chalk-dim);
+  }
+  .progress-bar {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; max-width: 320px;
+  }
+  .progress-bar span {
+    width: 14px; height: 3px; background: var(--stone); border-radius: 2px;
+    transition: background .3s, box-shadow .3s;
+  }
+  .progress-bar span.on { background: var(--lamp); box-shadow: 0 0 10px var(--lamp-glow); }
+
+  .actions { display: flex; align-items: center; gap: 18px; }
+
+  .clear {
+    background: none; border: none; padding: 6px 2px; cursor: pointer; min-height: 44px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--chalk-faint);
+    border-bottom: 1px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .clear:hover { color: var(--chalk-dim); border-color: var(--chalk-faint); }
+  .clear.armed { color: var(--lamp); }
+  .clear:focus-visible { outline: 2px solid var(--chalk); outline-offset: 3px; }
+
+  .copy {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 16px 26px 16px 24px;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    font-style: italic;
+    color: #1a1206;
+    background: var(--lamp);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 0 10px 40px -10px rgba(242,165,65,0.55), inset 0 -2px 0 rgba(0,0,0,0.15);
+    transition: transform .15s, box-shadow .25s, background .25s;
+  }
+  .copy:hover { transform: translateY(-1px); box-shadow: 0 14px 50px -10px rgba(242,165,65,0.7), inset 0 -2px 0 rgba(0,0,0,0.15); }
+  .copy:active { transform: translateY(1px); }
+  .copy:focus-visible { outline: 2px solid var(--chalk); outline-offset: 3px; }
+  .copy svg { width: 18px; height: 18px; }
+  .copy.done { background: var(--chalk); }
+
+  .toast {
+    position: fixed;
+    left: 50%; bottom: 28px;
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    padding: 12px 18px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--chalk);
+    background: var(--asphalt-2);
+    border: 1px solid var(--stone);
+    border-left: 2px solid var(--lamp);
+    border-radius: 3px;
+    transition: opacity .3s, transform .3s;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  footer.colophon {
+    margin-top: 80px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--chalk-faint);
+    text-align: center;
+  }
+
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  @media (max-width: 560px) {
+    .q { grid-template-columns: 1fr; }
+    .q-num { display: flex; align-items: baseline; gap: 10px; padding: 0 0 10px; }
+    .q-num b { font-size: 30px; margin: 0; }
+    .finish { flex-direction: column; align-items: stretch; }
+    .actions { justify-content: space-between; }
+    .copy { flex: 1; justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    header.title, .q { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="masthead">
+    <span>Kaldırım Yazar Kolektifi <span class="dot">●</span></span>
+    <span id="masthead-right"></span>
+  </div>
+
+  <header class="title">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="title"></h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <form id="form" autocomplete="off" onsubmit="return false">
+    <ol class="questions" id="questions"></ol>
+
+    <div class="finish">
+      <div class="progress">
+        <span id="progress-label">0 answered</span>
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="clear" id="clear">Clear</button>
+        <button type="button" class="copy" id="copy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="1.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+          <span id="copy-label">Copy answers</span>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <footer class="colophon">Seventeen words at a time</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ================================================================
+   QUESTIONNAIRE CONTENT — the only part that changes between rounds
+   ================================================================ */
+const QUESTIONNAIRE = {
+  number: 6,
+  title: "Last <em>loose ends</em>",
+  lede: "The final round: a Firebase constraint, a few small behaviours, and getting it live.",
+  questions: [
+    { q: "Firebase requires passwords of at least 6 characters: is it fine if the site quietly lengthens the current short passwords behind the scenes, so you still type them as they are?" },
+    { q: "Should sign-in accept “Mert” as well as “mert”?" },
+    { q: "Is it fine that the passwords are visible in this repo's files?" },
+    { q: "What “other small stuff” should a writer see when it's not their turn?" },
+    { q: "Should visitors also see the story's total word count?" },
+    { q: "Should drafts save automatically as the writer types?" },
+    { q: "If a writer edits the same draft on two devices, is it fine that the last save wins?" },
+    { q: "When it's a writer's turn, should the page open with the cursor already at the end of the story?" },
+    { q: "Should the interface text be all lowercase, like the tab title?" },
+    { q: "Should the share message link to the site's main address?" },
+    { q: "Is there any page besides the story itself?" },
+    { q: "Is it fine for the site to live at mertgurgenyatagi.github.io/kaldirim-hikaye-egzersizi until the domain is bought?" },
+    { q: "When would you like the site to be live?" }
+  ]
+};
+/* ================================================================ */
+
+const pad = n => String(n).padStart(2, "0");
+const STORE = "kyk-questionnaire-" + QUESTIONNAIRE.number + "-" + QUESTIONNAIRE.questions.length;
+const $ = id => document.getElementById(id);
+
+document.title = "Kaldırım · Questionnaire " + pad(QUESTIONNAIRE.number);
+$("masthead-right").textContent = "Nº " + pad(QUESTIONNAIRE.number);
+$("eyebrow").textContent = "Questionnaire " + pad(QUESTIONNAIRE.number);
+$("title").innerHTML = QUESTIONNAIRE.title;
+$("lede").textContent = QUESTIONNAIRE.lede;
+
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(STORE) || "[]"); } catch {}
+const list = $("questions");
+const bar = $("progress-bar");
+const total = QUESTIONNAIRE.questions.length;
+
+QUESTIONNAIRE.questions.forEach((item, i) => {
+  const li = document.createElement("li");
+  li.className = "q";
+  li.style.animationDelay = (0.25 + i * 0.08) + "s";
+  li.innerHTML = `
+    <div class="q-num"><b>${pad(i + 1)}</b></div>
+    <div>
+      <label for="a${i}"></label>
+      ${item.hint ? '<span class="hint"></span>' : ""}
+      <textarea id="a${i}" rows="3" placeholder="Write your answer…"></textarea>
+      <div class="meta"><span class="count">0 words</span></div>
+    </div>`;
+  li.querySelector("label").textContent = item.q;
+  if (item.hint) li.querySelector(".hint").textContent = item.hint;
+  const ta = li.querySelector("textarea");
+  ta.value = saved[i] || "";
+  ta.addEventListener("input", () => { grow(ta); update(); });
+  list.appendChild(li);
+  bar.appendChild(document.createElement("span"));
+});
+
+function grow(ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 2 + "px"; }
+function words(s) { const t = s.trim(); return t ? t.split(/\s+/).length : 0; }
+
+function update() {
+  const values = [];
+  let answered = 0;
+  document.querySelectorAll(".q").forEach((li, i) => {
+    const v = li.querySelector("textarea").value;
+    values.push(v);
+    const w = words(v);
+    li.querySelector(".count").textContent = w + (w === 1 ? " word" : " words");
+    li.classList.toggle("answered", w > 0);
+    bar.children[i].classList.toggle("on", w > 0);
+    if (w > 0) answered++;
+  });
+  $("progress-label").textContent = answered + " of " + total + " answered";
+  try { localStorage.setItem(STORE, JSON.stringify(values)); } catch {}
+}
+
+function buildText() {
+  const lines = ["QUESTIONNAIRE " + pad(QUESTIONNAIRE.number), ""];
+  QUESTIONNAIRE.questions.forEach((item, i) => {
+    lines.push((i + 1) + ". " + item.q);
+    lines.push($("a" + i).value.trim() || "(no answer)");
+    lines.push("");
+  });
+  return lines.join("\n").trimEnd() + "\n";
+}
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+async function copy() {
+  const text = buildText();
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch {
+    const tmp = document.createElement("textarea");
+    tmp.value = text; tmp.style.position = "fixed"; tmp.style.opacity = "0";
+    document.body.appendChild(tmp); tmp.select();
+    try { ok = document.execCommand("copy"); } catch {}
+    tmp.remove();
+  }
+  const btn = $("copy");
+  if (ok) {
+    btn.classList.add("done");
+    $("copy-label").textContent = "Copied";
+    toast("Answers copied, paste them into Claude");
+    setTimeout(() => { btn.classList.remove("done"); $("copy-label").textContent = "Copy answers"; }, 2000);
+  } else {
+    toast("Copy failed, select and copy manually");
+  }
+}
+
+$("copy").addEventListener("click", copy);
+let armTimer;
+$("clear").addEventListener("click", () => {
+  const btn = $("clear");
+  if (!btn.classList.contains("armed")) {
+    btn.classList.add("armed");
+    btn.textContent = "Tap again to clear";
+    armTimer = setTimeout(() => { btn.classList.remove("armed"); btn.textContent = "Clear"; }, 3000);
+    return;
+  }
+  clearTimeout(armTimer);
+  btn.classList.remove("armed");
+  btn.textContent = "Clear";
+  document.querySelectorAll("textarea").forEach(ta => { ta.value = ""; grow(ta); });
+  update();
+  toast("Answers cleared");
+});
+
+window.addEventListener("load", () => document.querySelectorAll("textarea").forEach(grow));
+update();
+}
+</script>
+</body>
+</html>
